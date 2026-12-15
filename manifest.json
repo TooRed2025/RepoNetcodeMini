@@ -1,0 +1,9 @@
+{
+    "name": "RepoNetcodeMini",
+    "version_number": "1.0.0",
+    "website_url": "",
+    "description": "Just hands out one Photon event code per event. The host assigns the codes, clients fetch the table, and mods send with Photon themselves.",
+    "dependencies": [
+	"BepInEx-BepInExPack-5.4.2305"
+    ]
+}
