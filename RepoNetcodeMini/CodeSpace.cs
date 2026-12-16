@@ -2,7 +2,7 @@ namespace RepoNetcodeMini
 {
     internal static class CodeSpace
     {
-        public const byte Control = 199;
+        public const byte Control = 198;
 
         public const byte FirstModCode = 197;
 

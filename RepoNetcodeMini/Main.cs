@@ -40,7 +40,7 @@ namespace RepoNetcodeMini
 
         public void OnLeftRoom() => Session.OnLeftRoom();
 
-        public void OnPlayerEnteredRoom(Player _) { }
+        public void OnPlayerEnteredRoom(Player player) => Session.OnPlayerEnteredRoom(player);
 
         public void OnPlayerLeftRoom(Player _) { }
 

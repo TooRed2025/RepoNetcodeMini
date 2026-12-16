@@ -106,11 +106,21 @@ namespace RepoNetcodeMini
             int master = MasterActor;
             if (master == LocalActor) return;
 
-            PhotonNetwork.RaiseEvent(
+            bool sent = PhotonNetwork.RaiseEvent(
                 CodeSpace.Control,
                 new object[] { Protocol.OpRequest, null },
                 new RaiseEventOptions { TargetActors = [master] },
                 SendOptions.SendReliable);
+
+            if (!sent) Main.Log.LogWarning($"[-] Failed to request code table from actor {master}");
+        }
+
+        public static void OnPlayerEnteredRoom(Player player)
+        {
+            if (!PhotonNetwork.IsMasterClient) return;
+            if (!Ready) return;
+
+            SendTableTo(player.ActorNumber);
         }
 
         public static void OnRequestReceived(int sender)
@@ -118,13 +128,25 @@ namespace RepoNetcodeMini
             if (!PhotonNetwork.IsMasterClient) return;
             if (sender <= 0) return;
 
-            PhotonNetwork.RaiseEvent(
+            Main.Log.LogInfo($"[*] Code table requested by actor {sender}");
+            SendTableTo(sender);
+        }
+
+        private static void SendTableTo(int actor)
+        {
+            bool sent = PhotonNetwork.RaiseEvent(
                 CodeSpace.Control,
                 new object[] { Protocol.OpTable, TableCodec.Encode() },
-                new RaiseEventOptions { TargetActors = [sender] },
+                new RaiseEventOptions { TargetActors = [actor] },
                 SendOptions.SendReliable);
 
-            Main.Log.LogInfo($"[*] Code table sent: {Table.Count} codes to actor {sender}");
+            if (!sent)
+            {
+                Main.Log.LogWarning($"[-] Failed to send code table to actor {actor}");
+                return;
+            }
+
+            Main.Log.LogInfo($"[*] Code table sent: {Table.Count} codes to actor {actor}");
         }
 
         public static void OnTableReceived(object body)
