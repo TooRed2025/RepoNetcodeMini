@@ -31,4 +31,4 @@ if (photonEvent.Code == channel.CodeOf("OnBuyItem"))
 - Events are identified by mod guid + event name, no versions. Keep your payload compatible yourself.
 - Max 32 events per mod.
 
-If you want full control over R.E.P.O.'s Photon networking, use RepoNetcode: https://github.com/TooRed2025/RepoNetcode
+[RepoNetcode](https://github.com/TooRed2025/RepoNetcode)
